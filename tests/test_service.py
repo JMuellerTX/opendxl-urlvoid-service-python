@@ -119,6 +119,14 @@ class TestVtRequestCallback(BaseClientTest):
             test_req_dict,
         )
 
+        self.assertEqual("example.com",
+                         UrlVoidApiCallback._validate_host("example.com"))
+        for bad_host in ("", "../../etc/passwd", "example.com/../../x",
+                         "example.com?foo=bar", "example.com#frag",
+                         "example..com", None):
+            with self.assertRaises(ValueError):
+                UrlVoidApiCallback._validate_host(bad_host)
+
     def test_callback_hostinfo(self):
         with MockServerRunner() as server_runner:
             with UrlVoidApiService(TEST_FOLDER) as urlvoid_service:
