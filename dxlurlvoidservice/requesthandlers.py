@@ -11,7 +11,7 @@ from dxlbootstrap.util import MessageUtils
 # Configure local logger
 logger = logging.getLogger(__name__)
 
-_HOST_PATTERN = re.compile(r"^[A-Za-z0-9.-]+$")
+_HOST_PATTERN = re.compile(r"\A[A-Za-z0-9.-]+\Z")
 
 
 class UrlVoidApiCallback(RequestCallback):
@@ -99,6 +99,8 @@ class UrlVoidApiCallback(RequestCallback):
                 api_url = "{0}{1}/{2}/scan".format(api_url, self.PARAM_HOST, host)
             elif command == self._app.CMD_STATS_REMAINED:
                 api_url = "{0}{1}".format(api_url, command)
+            else:
+                raise ValueError("Unsupported command: '{0}'".format(command))
 
             # Invoke URLVoid API
             url_void_api_response = requests.get(

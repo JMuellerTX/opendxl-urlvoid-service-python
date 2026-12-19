@@ -123,7 +123,7 @@ class TestVtRequestCallback(BaseClientTest):
                          UrlVoidApiCallback._validate_host("example.com"))
         for bad_host in ("", "../../etc/passwd", "example.com/../../x",
                          "example.com?foo=bar", "example.com#frag",
-                         "example..com", None):
+                         "example..com", "example.com\n", None):
             with self.assertRaises(ValueError):
                 UrlVoidApiCallback._validate_host(bad_host)
 
